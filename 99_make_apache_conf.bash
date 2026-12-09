@@ -23,7 +23,15 @@ echo "      AuthName \"$PHI_ORTHANC_WEBSITE_NAME\"" >> $file_phi
 echo "      #Require valid-user" >> $file_phi
 echo "      #            Privileged       " >> $file_phi
 echo "      Require user $PHI_X_REMOTE_USER_ALLOWED_TO_TRIGGER " >> $file_phi
-echo "   CASScope \"/$PHI_ORTHANC_WEBSITE_NAME/\"" >> $file_phi
+echo "      CASScope \"/$PHI_ORTHANC_WEBSITE_NAME/\"" >> $file_phi
+echo "   " >> $file_phi
+echo "      # Injects the authenticated username into the \"Cas-User\" HTTP header" >> $file_phi
+echo "      CASAuthNHeader Cas-User" >> $file_phi
+echo "      # Critical security setting: strips any client-supplied Cas-User header before proxying" >> $file_phi
+echo "      CASScrubRequestHeaders On" >> $file_phi
+echo "   " >> $file_phi
+echo "      # Redirect bare /$PHI_ORTHANC_WEBSITE_NAME to /$PHI_ORTHANC_WEBSITE_NAME/ so relative paths resolve properly" >> $file_phi
+echo "      RedirectMatch 301 ^/$PHI_ORTHANC_WEBSITE_NAME$ /$PHI_ORTHANC_WEBSITE_NAME/" >> $file_phi
 echo "   " >> $file_phi
 echo "      Order Deny,Allow" >> $file_phi
 echo "      Deny from all" >> $file_phi
@@ -67,7 +75,15 @@ echo "      AuthName \"$ANON_ORTHANC_WEBSITE_NAME\"" >> $file_anon
 echo "      #Require valid-user" >> $file_anon
 echo "      #            Privileged       " >> $file_anon
 echo "      Require user $ANON_X_REMOTE_USER_ALLOWED_TO_TRIGGER " >> $file_anon
-echo "   CASScope \"/$ANON_ORTHANC_WEBSITE_NAME/\"" >> $file_phi
+echo "      CASScope \"/$ANON_ORTHANC_WEBSITE_NAME/\"" >> $file_anon
+echo "   " >> $file_anon
+echo "      # Injects the authenticated username into the \"Cas-User\" HTTP header" >> $file_anon
+echo "      CASAuthNHeader Cas-User" >> $file_anon
+echo "      # Critical security setting: strips any client-supplied Cas-User header before proxying" >> $file_anon
+echo "      CASScrubRequestHeaders On" >> $file_anon
+echo "   " >> $file_anon
+echo "      # Redirect bare /$ANON_ORTHANC_WEBSITE_NAME to /$ANON_ORTHANC_WEBSITE_NAME/ so relative paths resolve properly" >> $file_anon
+echo "      RedirectMatch 301 ^/$ANON_ORTHANC_WEBSITE_NAME$ /$ANON_ORTHANC_WEBSITE_NAME/" >> $file_anon
 echo "   " >> $file_anon
 echo "      Order Deny,Allow" >> $file_anon
 echo "      Deny from all" >> $file_anon
@@ -111,7 +127,15 @@ echo "      AuthName \"$DISK_ORTHANC_WEBSITE_NAME\"" >> $file_disk
 echo "      #Require valid-user" >> $file_disk
 echo "      #            Priveleged       " >> $file_disk
 echo "      Require user $DISK_X_REMOTE_USER_ALLOWED_TO_TRIGGER " >> $file_disk
-echo "   CASScope \"/$DISK_ORTHANC_WEBSITE_NAME/\"" >> $file_phi
+echo "      CASScope \"/$DISK_ORTHANC_WEBSITE_NAME/\"" >> $file_disk
+echo "      " >> $file_disk
+echo "      # Injects the authenticated username into the \"Cas-User\" HTTP header" >> $file_disk
+echo "      CASAuthNHeader Cas-User" >> $file_disk
+echo "      # Critical security setting: strips any client-supplied Cas-User header before proxying" >> $file_disk
+echo "      CASScrubRequestHeaders On" >> $file_disk
+echo "      " >> $file_disk
+echo "      # Redirect bare /$DISK_ORTHANC_WEBSITE_NAME to /$DISK_ORTHANC_WEBSITE_NAME/ so relative paths resolve properly" >> $file_disk
+echo "      RedirectMatch 301 ^/$DISK_ORTHANC_WEBSITE_NAME$ /$DISK_ORTHANC_WEBSITE_NAME/" >> $file_disk
 echo "   " >> $file_disk
 echo "      Order Deny,Allow" >> $file_disk
 echo "      Deny from all" >> $file_disk
