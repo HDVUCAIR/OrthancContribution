@@ -185,6 +185,7 @@ services:
       ORTHANC__WEB_VIEWER__STUDY_DOWNLOAD_ENABLED: "true"
       ORTHANC__WEB_VIEWER__VIDEO_DISPLAY_ENABLED: "false"
       OSIMIS_WEB_VIEWER1_PLUGIN_ENABLED: "true"
+      ORTHANC__ORTHANC_EXPLORER_2__UI_OPTIONS__VIEWERS_ORDERING: '["osimis-web-viewer"]'
       ## Dicom web
       #DICOM_WEB_PLUGIN_ENABLED: "true"
       ## Stone Of Orthanc viewer
@@ -452,6 +453,7 @@ services:
       ORTHANC__WEB_VIEWER__STUDY_DOWNLOAD_ENABLED: "true"
       ORTHANC__WEB_VIEWER__VIDEO_DISPLAY_ENABLED: "false"
       OSIMIS_WEB_VIEWER1_PLUGIN_ENABLED: "true"
+      ORTHANC__ORTHANC_EXPLORER_2__UI_OPTIONS__VIEWERS_ORDERING: '["osimis-web-viewer"]'
       ## Dicom web
       #DICOM_WEB_PLUGIN_ENABLED: "true"
       ## Stone Of Orthanc viewer
@@ -666,6 +668,7 @@ services:
       ORTHANC__WEB_VIEWER__STUDY_DOWNLOAD_ENABLED: "true"
       ORTHANC__WEB_VIEWER__VIDEO_DISPLAY_ENABLED: "false"
       OSIMIS_WEB_VIEWER1_PLUGIN_ENABLED: "true"
+      ORTHANC__ORTHANC_EXPLORER_2__UI_OPTIONS__VIEWERS_ORDERING: '["osimis-web-viewer"]'
       ## Dicom web
       #DICOM_WEB_PLUGIN_ENABLED: "true"
       ## Stone Of Orthanc viewer
