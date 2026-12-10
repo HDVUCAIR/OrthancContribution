@@ -19,7 +19,7 @@ RUN apt-get update \
           python3-requests python3-openpyxl \
           python3-pil python3-scipy \ 
           python3-numpy \
-    && mkdir /scripts /json 
+    && mkdir /scripts /json
 
 RUN groupadd -g $PROCESS_GID orthanc1 && \
     useradd -m -g $PROCESS_GID -u $PROCESS_UID orthanc1
